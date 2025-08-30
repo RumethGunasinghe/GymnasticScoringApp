@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="white">#837E7E</color>
+
+    <color name="basicColor">#7AADF0</color>
+    <color name="InterColor">#A9EB95</color>
+    <color name="AdvancedColor">#F0BB7B</color>
+    <color name="defaultDigitColor">#8A8787</color>
+    <color name="disabledButton">#2E2D2D</color>
+    <color name="enabledButton">#D9D7D7</color>
+
 </resources>

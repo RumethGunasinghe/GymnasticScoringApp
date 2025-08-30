@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <array name="preloaded_fonts" translatable="false">
+        <item>@font/aboreto</item>
         <item>@font/afacad</item>
+        <item>@font/anybody</item>
+        <item>@font/anybody_extralight</item>
+        <item>@font/anybody_thin</item>
     </array>
 </resources>
