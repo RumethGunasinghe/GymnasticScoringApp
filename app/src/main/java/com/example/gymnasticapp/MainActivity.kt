@@ -1,5 +1,6 @@
 package com.example.gymnasticapp
 
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
@@ -49,6 +50,7 @@ class MainActivity : AppCompatActivity() {
             score = savedInstanceState.getInt("score")
             element = savedInstanceState.getInt("element")
             deductionTaken = savedInstanceState.getBoolean("deductionTaken")
+
         }
 
         updateUI()
@@ -58,10 +60,10 @@ class MainActivity : AppCompatActivity() {
             if (deductionTaken) {
                 val shake = AnimationUtils.loadAnimation(this, R.anim.shake)
                 it.startAnimation(shake)
-                performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
                 Toast.makeText(this, "Cannot perform after taking a Deduction", Toast.LENGTH_SHORT).show()
                 Log.d("GymnasticsApp", "Perform ignored - deduction already taken")
                 return@setOnClickListener
+                updateUI()
             }
             if (element >= 10) {
                 val shake = AnimationUtils.loadAnimation(this, R.anim.shake)
@@ -69,9 +71,8 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Cannot perform after completion", Toast.LENGTH_SHORT).show()
                 Log.d("GymnasticsApp", "Perform ignored - routine complete")
                 return@setOnClickListener
+                updateUI()
             }
-            resetBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
-            deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
             element++
 
             val points = when (element) {
@@ -88,8 +89,6 @@ class MainActivity : AppCompatActivity() {
             updateUI()
 
             if (element == 10) {
-                deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
-                performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
                 Toast.makeText(this, "Routine complete!", Toast.LENGTH_SHORT).show()
             }
         }
@@ -102,6 +101,7 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Cannot deduct before first element", Toast.LENGTH_SHORT).show()
                 Log.d("GymnasticsApp", "Deduction ignored - before first element")
                 return@setOnClickListener
+                updateUI()
             }
             if (element == 10) {
                 val shake = AnimationUtils.loadAnimation(this, R.anim.shake)
@@ -109,10 +109,18 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Cannot deduct after routine complete", Toast.LENGTH_SHORT).show()
                 Log.d("GymnasticsApp", "Deduction ignored - after routine")
                 return@setOnClickListener
+                updateUI()
             }
-            if (!deductionTaken) {
-                performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
-                deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
+            if(deductionTaken) {
+                val shake = AnimationUtils.loadAnimation(this, R.anim.shake)
+                it.startAnimation(shake)
+                Toast.makeText(this, "Cannot deduct after deducting once", Toast.LENGTH_SHORT).show()
+                Log.d("GymnasticsApp", "Deduction ignored - already deducted")
+                return@setOnClickListener
+                updateUI()
+            }
+
+            if (element in 1..9) {
                 score -= 2
                 if (score < 0) score = 0
                 deductionTaken = true
@@ -126,13 +134,11 @@ class MainActivity : AppCompatActivity() {
             if(score == 0){
                 val shake = AnimationUtils.loadAnimation(this, R.anim.shake)
                 it.startAnimation(shake)
+                updateUI()
             }
             score = 0
             element = 0
             deductionTaken = false
-            resetBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
-            performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
-            deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
             Log.d("GymnasticsApp", "Reset clicked")
             updateUI()
         }
@@ -152,6 +158,29 @@ class MainActivity : AppCompatActivity() {
             else -> ContextCompat.getColor(this, R.color.defaultDigitColor)
         }
         scoreText.setTextColor(color)
+
+        if(element == 0){
+            deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
+            resetBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
+            performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
+        }
+        if(element>0 && element<10) {
+            if (deductionTaken) {
+                deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
+                resetBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
+                performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
+            } else {
+                deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
+                resetBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
+                performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
+            }
+        }
+        if(element==10){
+            deductBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
+            resetBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.enabledButton)
+            performBtn.backgroundTintList = ContextCompat.getColorStateList(this, R.color.disabledButton)
+        }
+
     }
 
     // Save state on rotation
