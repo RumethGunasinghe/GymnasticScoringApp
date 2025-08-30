@@ -8,40 +8,55 @@
     android:background="#121212"
     tools:context=".MainActivity">
 
+    <TextView
+        android:id="@+id/appTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif"
+        android:text="Gymnastics App"
+        android:textColor="#B6B2B2"
+        android:textSize="40sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.503"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.051" />
+
     <Button
         android:id="@+id/btnDeduct"
-        android:layout_width="187dp"
-        android:layout_height="48dp"
+        android:layout_width="203dp"
+        android:layout_height="58dp"
         android:backgroundTint="#D9D7D7"
         android:text="Deduction"
         android:textColor="#040404"
         app:cornerRadius="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.928"
+        app:layout_constraintHorizontal_bias="0.935"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.891" />
+        app:layout_constraintVertical_bias="0.906" />
 
     <Button
         android:id="@+id/btnPerform"
-        android:layout_width="187dp"
-        android:layout_height="48dp"
+        android:layout_width="204dp"
+        android:layout_height="59dp"
         android:backgroundTint="#D9D7D7"
         android:text="Perform"
         android:textColor="#040404"
         app:cornerRadius="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.071"
+        app:layout_constraintHorizontal_bias="0.068"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.891" />
+        app:layout_constraintVertical_bias="0.907" />
 
     <Button
         android:id="@+id/btnReset"
-        android:layout_width="380dp"
-        android:layout_height="50dp"
+        android:layout_width="415dp"
+        android:layout_height="59dp"
         android:backgroundTint="#D9D7D7"
         android:text="Reset"
         android:textColor="#040404"
@@ -53,71 +68,81 @@
         app:layout_constraintVertical_bias="0.976" />
 
     <TextView
-        android:id="@+id/appTitle"
-        android:layout_width="241dp"
-        android:layout_height="51dp"
-        android:text="Gymnastic App"
-        android:textColor="#D5D0D0"
-        android:textSize="34sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.235"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.085" />
-
-    <TextView
         android:id="@+id/score"
-        android:layout_width="139dp"
-        android:layout_height="133dp"
+        android:layout_width="142dp"
+        android:layout_height="139dp"
         android:text="00"
         android:textColor="#8A8787"
         android:textSize="120sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.135"
+        app:layout_constraintHorizontal_bias="0.513"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.203" />
+        app:layout_constraintVertical_bias="0.257" />
 
     <TextView
-        android:id="@+id/score2"
-        android:layout_width="139dp"
-        android:layout_height="133dp"
-        android:text="00"
-        android:textColor="#8A8787"
-        android:textSize="120sp"
+        android:id="@+id/totalElements"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="/20"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.878"
+        app:layout_constraintHorizontal_bias="0.701"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.204" />
+        app:layout_constraintVertical_bias="0.339" />
 
     <TextView
-        android:id="@+id/pts2"
-        android:layout_width="91dp"
-        android:layout_height="36dp"
-        android:text="Element No:"
-        android:textColor="#979191"
+        android:id="@+id/totalElements2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="/10"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.746"
+        app:layout_constraintHorizontal_bias="0.692"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.172" />
+        app:layout_constraintVertical_bias="0.629" />
 
     <TextView
         android:id="@+id/pts"
-        android:layout_width="33dp"
-        android:layout_height="34dp"
+        android:layout_width="44dp"
+        android:layout_height="37dp"
         android:text="Pts"
         android:textColor="#979191"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.097"
+        app:layout_constraintHorizontal_bias="0.388"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.175" />
+        app:layout_constraintVertical_bias="0.237" />
+
+    <TextView
+        android:id="@+id/elementsNo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Element No:"
+        android:textColor="#979191"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.418"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.528" />
+
+    <TextView
+        android:id="@+id/elements"
+        android:layout_width="137dp"
+        android:layout_height="139dp"
+        android:text="00"
+        android:textColor="#8A8787"
+        android:textSize="120sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.504"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.589" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
