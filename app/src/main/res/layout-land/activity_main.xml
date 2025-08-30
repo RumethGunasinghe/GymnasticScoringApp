@@ -1,149 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="horizontal"
     android:background="#121212"
-    tools:context=".MainActivity">
+    android:padding="16dp">
 
-    <Button
-        android:id="@+id/btnReset"
-        android:layout_width="214dp"
-        android:layout_height="68dp"
-        android:backgroundTint="#D9D7D7"
-        android:text="Reset"
-        android:textColor="#040404"
-        app:cornerRadius="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.89"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.759" />
 
-    <Button
-        android:id="@+id/btnPerform"
-        android:layout_width="214dp"
-        android:layout_height="73dp"
-        android:backgroundTint="#D9D7D7"
-        android:text="Perform"
-        android:textColor="#040404"
-        app:cornerRadius="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.889"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.272" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
 
-    <Button
-        android:id="@+id/btnDeduct"
-        android:layout_width="215dp"
-        android:layout_height="69dp"
-        android:backgroundTint="#D9D7D7"
-        android:text="Deduction"
-        android:textColor="#040404"
-        app:cornerRadius="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.889"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.52" />
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="86dp"
+            android:layout_marginBottom="24dp"
+            android:fontFamily="@font/anybody_extralight"
+            android:text="Gymnastics App"
+            android:textColor="#B6B2B2"
+            android:textSize="40sp" />
 
-    <TextView
-        android:id="@+id/elements"
-        android:layout_width="199dp"
-        android:layout_height="167dp"
-        android:text="00"
-        android:textColor="#8A8787"
-        android:textSize="150sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.471"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.701" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/totalElements"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="/20"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.317"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.778" />
+            <LinearLayout
+                android:layout_width="238dp"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/pts"
-        android:layout_width="44dp"
-        android:layout_height="37dp"
-        android:text="Pts"
-        android:textColor="#979191"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.155"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.481" />
+                <TextView
+                    android:id="@+id/pts"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Pts"
+                    android:textAlignment="center"
+                    android:textColor="#979191"
+                    android:textSize="24sp" />
 
-    <TextView
-        android:id="@+id/totalElements2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="/10"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.566"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.778" />
+                <TextView
+                    android:id="@+id/score"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00"
+                    android:textAlignment="center"
+                    android:textColor="#8A8787"
+                    android:textSize="120sp" />
 
-    <TextView
-        android:id="@+id/elementsNo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Element No:"
-        android:textColor="#979191"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.424"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.461" />
+                <TextView
+                    android:id="@+id/totalElements"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="/20"
+                    android:textAlignment="center"
+                    android:textColor="#8A8787"
+                    android:textSize="24sp" />
+            </LinearLayout>
 
-    <TextView
-        android:id="@+id/score"
-        android:layout_width="196dp"
-        android:layout_height="166dp"
-        android:text="00"
-        android:textColor="#8A8787"
-        android:textSize="150sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.169"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.702" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/appTitle"
-        android:layout_width="480dp"
-        android:layout_height="71dp"
-        android:fontFamily="@font/anybody_extralight"
-        android:text="Gymnastics App"
-        android:textColor="#B6B2B2"
-        android:textSize="60sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.263"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.233" />
+                <TextView
+                    android:id="@+id/elementsNo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Element No:"
+                    android:textColor="#979191"
+                    android:textSize="24sp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/elements"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="00"
+                    android:textColor="#8A8787"
+                    android:textSize="120sp" />
+
+                <TextView
+                    android:id="@+id/totalElements2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="/10"
+                    android:textColor="#8A8787"
+                    android:textSize="24sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="12dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="16dp">
+
+        <Button
+            android:id="@+id/btnPerform"
+            android:layout_width="234dp"
+            android:layout_height="72dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#D9D7D7"
+            android:text="Perform"
+            android:textColor="#040404" />
+
+        <Button
+            android:id="@+id/btnDeduct"
+            android:layout_width="234dp"
+            android:layout_height="72dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#D9D7D7"
+            android:text="Deduction"
+            android:textColor="#040404" />
+
+        <Button
+            android:layout_width="234dp"
+            android:layout_height="72dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#D9D7D7"
+            android:text="Reset"
+            android:textColor="#040404" />
+    </LinearLayout>
+
+</LinearLayout>
