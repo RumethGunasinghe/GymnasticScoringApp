@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aplicación de Gimnasia</string>
+    <string name="title">Aplicación de Gimnasia</string>
+    <string name="btn_deduct">Deducción</string>
+    <string name="btn_perform">Realizar</string>
+    <string name="btn_reset">Reiniciar</string>
+    <string name="element_no">Elemento:</string>
+    <string name="pts">Puntos</string>
+    <string name="total_elements">/20</string>
+    <string name="total_elements2">/10</string>
+    <string name="score_default">00</string>
+</resources>

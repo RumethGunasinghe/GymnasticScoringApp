@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">GymnasticApp</string>
+    <string name="title">Gymnastics App</string>
+    <string name="btn_deduct">Deduction</string>
+    <string name="btn_perform">Perform</string>
+    <string name="btn_reset">Reset</string>
+    <string name="element_no">Element No:</string>
+    <string name="pts">Pts</string>
+    <string name="total_elements">/20</string>
+    <string name="total_elements2">/10</string>
+    <string name="score_default">00</string>
 </resources>
